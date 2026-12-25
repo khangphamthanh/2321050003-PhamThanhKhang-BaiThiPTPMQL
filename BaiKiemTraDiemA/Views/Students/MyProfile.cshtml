@@ -1,0 +1,17 @@
+@model BaiKiemTraDiemA.Models.Student
+@{
+    ViewData["Title"] = "Thông tin sinh viên";
+}
+<div class="eyebrow">HỒ SƠ CÁ NHÂN</div>
+<h1 class="h2 mb-4">Thông tin sinh viên</h1>
+<div class="card border-0 shadow-sm"><div class="card-body p-4">
+    <div class="row g-3">
+        <div class="col-md-6"><div class="text-secondary small">Mã sinh viên</div><div class="fw-semibold">@Model.MaSV</div></div>
+        <div class="col-md-6"><div class="text-secondary small">Họ và tên</div><div class="fw-semibold">@Model.HoTen</div></div>
+        <div class="col-md-6"><div class="text-secondary small">Lớp</div><div class="fw-semibold">@Model.Lop</div></div>
+        <div class="col-md-6"><div class="text-secondary small">Khoa</div><div class="fw-semibold">@Model.Khoa</div></div>
+        <div class="col-md-6"><div class="text-secondary small">Khóa học</div><div class="fw-semibold">@Model.KhoaHoc</div></div>
+        <div class="col-md-6"><div class="text-secondary small">Ngành</div><div class="fw-semibold">@Model.Nganh</div></div>
+        <div class="col-md-6"><div class="text-secondary small">Hệ đào tạo</div><div class="fw-semibold">@Model.HeDaoTao</div></div>
+    </div>
+</div></div>

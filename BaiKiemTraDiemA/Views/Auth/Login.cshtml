@@ -1,0 +1,31 @@
+@model BaiKiemTraDiemA.Models.LoginViewModel
+@{
+    ViewData["Title"] = "Đăng nhập";
+    Layout = "_Layout";
+}
+<div class="login-wrap">
+    <div class="login-card">
+        <div class="eyebrow">HỆ THỐNG HUMG</div>
+        <h1 class="h3 mb-1">Đăng nhập</h1>
+        <p class="text-secondary mb-4">Quản lý chuẩn đầu ra ngoại ngữ</p>
+        <form asp-action="Login" asp-route-returnUrl="@ViewData["ReturnUrl"]" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+            <div class="mb-3">
+                <label asp-for="Username" class="form-label">Tên đăng nhập / Mã sinh viên</label>
+                <input asp-for="Username" class="form-control" autocomplete="username" autofocus />
+                <span asp-validation-for="Username" class="text-danger small"></span>
+            </div>
+            <div class="mb-4">
+                <label asp-for="Password" class="form-label">Mật khẩu</label>
+                <input asp-for="Password" class="form-control" autocomplete="current-password" />
+                <span asp-validation-for="Password" class="text-danger small"></span>
+            </div>
+            <button class="btn btn-primary w-100" type="submit">Đăng nhập hệ thống</button>
+        </form>
+        <div class="demo-box mt-4">
+            <div class="fw-semibold small mb-1">Tài khoản dùng thử</div>
+            <div class="small text-secondary">Sinh viên: 220001 · Cán bộ: canbo · Giảng viên: giangvien · Quản trị: admin</div>
+            <div class="small text-secondary">Mật khẩu: <code>HUMG@123</code></div>
+        </div>
+    </div>
+</div>

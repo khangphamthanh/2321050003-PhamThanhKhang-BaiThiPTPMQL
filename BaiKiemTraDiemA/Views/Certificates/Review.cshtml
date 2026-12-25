@@ -1,0 +1,38 @@
+@model BaiKiemTraDiemA.Models.Certificate
+@using BaiKiemTraDiemA.Models
+@{
+    ViewData["Title"] = "Xử lý chứng chỉ";
+    var conversion = ViewBag.Conversion as ScoreConversion;
+    var standard = ViewBag.Standard as OutputStandard;
+    bool valid = ViewBag.ConHan;
+    var result = conversion is not null && standard is not null && valid &&
+                 (conversion.BacNangLuc == "B2" || standard.BacYeuCau == "B1") ? "Dat" : "KhongDat";
+}
+<div class="row justify-content-center"><div class="col-lg-8">
+    <div class="eyebrow">DUYỆT HỒ SƠ</div><h1 class="h2 mb-3">Xử lý chứng chỉ #@Model.Id</h1>
+    <div class="card border-0 shadow-sm mb-3"><div class="card-body">
+        <dl class="row mb-0">
+            <dt class="col-sm-4">Sinh viên</dt><dd class="col-sm-8">@Model.SinhVien?.HoTen (@Model.MaSV)</dd>
+            <dt class="col-sm-4">Ngành / Khóa</dt><dd class="col-sm-8">@Model.SinhVien?.Nganh / @Model.SinhVien?.KhoaHoc</dd>
+            <dt class="col-sm-4">Chứng chỉ / Điểm</dt><dd class="col-sm-8">@Model.LoaiChungChi / @Model.Diem</dd>
+            <dt class="col-sm-4">Ngày cấp</dt><dd class="col-sm-8">@Model.NgayCap.ToString("dd/MM/yyyy") — @(valid ? "Còn hạn" : "Đã hết hạn")</dd>
+            <dt class="col-sm-4">Bậc quy đổi</dt><dd class="col-sm-8">@(conversion?.BacNangLuc ?? "Không có mức quy đổi")</dd>
+            <dt class="col-sm-4">Chuẩn yêu cầu</dt><dd class="col-sm-8">@(standard?.BacYeuCau ?? "Chưa cấu hình")</dd>
+            <dt class="col-sm-4">Kết quả nếu duyệt</dt><dd class="col-sm-8"><strong class="@(result == "Dat" ? "text-success" : "text-danger")">@result</strong></dd>
+            @if (!string.IsNullOrEmpty(Model.FileMinhChung)) { <dt class="col-sm-4">Minh chứng</dt><dd class="col-sm-8"><a href="@Model.FileMinhChung" target="_blank" rel="noopener">Mở file</a></dd> }
+        </dl>
+    </div></div>
+    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+    <form asp-action="Review" method="post" class="card border-0 shadow-sm"><div class="card-body">
+        <input type="hidden" name="Id" value="@Model.Id" />
+        <label for="GhiChu" class="form-label">Ghi chú xử lý</label>
+        <textarea id="GhiChu" name="GhiChu" class="form-control mb-3" maxlength="500" rows="3" placeholder="Ghi chú hoặc lý do từ chối">@Model.GhiChu</textarea>
+        <div class="d-flex justify-content-between">
+            <a asp-action="Index" class="btn btn-outline-secondary">Quay lại</a>
+            <div class="d-flex gap-2">
+                <button class="btn btn-outline-danger" name="TrangThai" value="@CertificateStatuses.TuChoi">Từ chối</button>
+                <button class="btn btn-success" name="TrangThai" value="@CertificateStatuses.DaDuyet">Duyệt & xác nhận kết quả</button>
+            </div>
+        </div>
+    </div></form>
+</div></div>

@@ -1,8 +1,77 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
+@using BaiKiemTraDiemA.Models
+@{
+    ViewData["Title"] = "Tổng quan";
+    var role = User.FindFirst(System.Security.Claims.ClaimTypes.Role)?.Value;
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-4">
+    <div>
+        <div class="eyebrow">HUMG · ĐÀO TẠO</div>
+        <h1 class="h2 mb-1">Tổng quan hệ thống</h1>
+        <p class="text-secondary mb-0">Theo dõi và quản lý chuẩn đầu ra ngoại ngữ sinh viên.</p>
+    </div>
+    @if (role == UserRoles.SinhVien)
+    {
+        <a class="btn btn-primary mt-3 mt-md-0" asp-controller="Certificates" asp-action="Submit">+ Nộp chứng chỉ</a>
+    }
 </div>
+
+@if (role == UserRoles.GiangVien)
+{
+    <div class="row g-3">
+        <div class="col-md-4"><div class="metric-card"><span>Danh sách sinh viên</span><strong>@ViewBag.StudentCount</strong><a asp-controller="Students" asp-action="Index">Tra cứu sinh viên →</a></div></div>
+    </div>
+}
+else if (role != UserRoles.SinhVien)
+{
+    <div class="row g-3 mb-4">
+        <div class="col-md-4"><div class="metric-card"><span>Tổng sinh viên</span><strong>@ViewBag.StudentCount</strong></div></div>
+        <div class="col-md-4"><div class="metric-card"><span>Chứng chỉ đã khai báo</span><strong>@ViewBag.CertificateCount</strong></div></div>
+        <div class="col-md-4"><div class="metric-card"><span>Hồ sơ chờ duyệt</span><strong>@ViewBag.PendingCount</strong></div></div>
+    </div>
+    <section class="card border-0 shadow-sm">
+        <div class="card-header bg-white d-flex justify-content-between align-items-center py-3">
+            <h2 class="h5 mb-0">Chứng chỉ mới cập nhật</h2>
+            <a asp-controller="Certificates" asp-action="Index" class="small">Xem tất cả</a>
+        </div>
+        <div class="table-responsive">
+            <table class="table align-middle mb-0">
+                <thead><tr><th>Sinh viên</th><th>Chứng chỉ</th><th>Điểm</th><th>Trạng thái</th></tr></thead>
+                <tbody>
+                @foreach (Certificate certificate in ViewBag.RecentCertificates)
+                {
+                    <tr>
+                        <td>@certificate.SinhVien?.HoTen <span class="d-block text-secondary small">@certificate.MaSV</span></td>
+                        <td>@certificate.LoaiChungChi</td>
+                        <td>@certificate.Diem</td>
+                        <td><span class="status-pill status-@certificate.TrangThai">@certificate.TrangThai</span></td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+    </section>
+}
+else
+{
+    <div class="row g-4">
+        <div class="col-lg-7">
+            <section class="card border-0 shadow-sm h-100">
+                <div class="card-body p-4">
+                    <div class="eyebrow mb-2">SINH VIÊN</div>
+                    <h2 class="h4">Hoàn thành chuẩn đầu ra ngoại ngữ</h2>
+                    <p class="text-secondary">Nộp chứng chỉ IELTS, TOEIC, VSTEP hoặc TOEFL còn hạn trong vòng 60 tháng. Cán bộ đào tạo sẽ xét duyệt và đối chiếu bậc năng lực với chuẩn của ngành, khóa học.</p>
+                    <a class="btn btn-primary" asp-controller="Certificates" asp-action="Submit">Nộp chứng chỉ mới</a>
+                    <a class="btn btn-outline-secondary ms-2" asp-controller="Certificates" asp-action="Index">Theo dõi hồ sơ</a>
+                </div>
+            </section>
+        </div>
+        <div class="col-lg-5">
+            <div class="metric-card h-100">
+                <span>Chứng chỉ chờ xử lý</span>
+                <strong>@ViewBag.PendingCount</strong>
+                <a asp-controller="Certificates" asp-action="Index">Xem trạng thái hồ sơ →</a>
+            </div>
+        </div>
+    </div>
+}

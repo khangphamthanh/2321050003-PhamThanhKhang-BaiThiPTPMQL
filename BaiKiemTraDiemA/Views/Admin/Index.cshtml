@@ -1,0 +1,77 @@
+@model BaiKiemTraDiemA.Models.AdminViewModel
+@using BaiKiemTraDiemA.Models
+@{
+    ViewData["Title"] = "Quản trị hệ thống";
+}
+<div class="eyebrow">CẤU HÌNH HỆ THỐNG</div>
+<h1 class="h2 mb-4">Quản trị tài khoản & danh mục</h1>
+
+<section class="card border-0 shadow-sm mb-4">
+    <div class="card-header bg-white py-3"><h2 class="h5 mb-0">Tài khoản</h2></div>
+    <div class="card-body border-bottom">
+        <form asp-action="SaveAccount" method="post" class="row g-2 align-items-end">
+            <div class="col-md-3"><label class="form-label">Tên đăng nhập</label><input name="username" class="form-control" required maxlength="60" /></div>
+            <div class="col-md-3"><label class="form-label">Họ tên hiển thị</label><input name="displayName" class="form-control" required maxlength="120" /></div>
+            <div class="col-md-2"><label class="form-label">Vai trò</label><select name="role" class="form-select">@foreach (var role in UserRoles.All) { <option value="@role">@role</option> }</select></div>
+            <div class="col-md-2"><label class="form-label">Mật khẩu</label><input name="password" type="password" class="form-control" required minlength="8" /></div>
+            <div class="col-md-2"><button class="btn btn-primary w-100">Tạo tài khoản</button></div>
+        </form>
+    </div>
+    <div class="table-responsive"><table class="table align-middle mb-0">
+        <thead><tr><th>Tên đăng nhập</th><th>Tên hiển thị</th><th>Vai trò</th><th>Đổi mật khẩu</th><th></th></tr></thead>
+        <tbody>
+        @foreach (var account in Model.Accounts)
+        {
+            <tr>
+                <td><input form="account-@account.Id" name="username" value="@account.Username" class="form-control form-control-sm" required maxlength="60" /></td>
+                <td><input form="account-@account.Id" name="displayName" value="@account.DisplayName" class="form-control form-control-sm" required maxlength="120" /></td>
+                <td><select form="account-@account.Id" name="role" class="form-select form-select-sm">@foreach (var role in UserRoles.All) { <option value="@role" selected="@(account.Role == role)">@role</option> }</select></td>
+                <td><input form="account-@account.Id" name="password" type="password" class="form-control form-control-sm" minlength="8" placeholder="Để trống để giữ nguyên" /></td>
+                <td class="text-nowrap"><form id="account-@account.Id" asp-action="SaveAccount" method="post"><input type="hidden" name="id" value="@account.Id" /><button class="btn btn-sm btn-outline-primary">Lưu</button></form>
+                    <form asp-action="DeleteAccount" method="post" class="d-inline" onsubmit="return confirm('Xóa tài khoản này?')">
+                        <input type="hidden" name="id" value="@account.Id" /><button class="btn btn-sm btn-outline-danger">Xóa</button>
+                    </form>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table></div>
+</section>
+
+<div class="row g-4">
+    <div class="col-lg-6">
+        <section class="card border-0 shadow-sm h-100">
+            <div class="card-header bg-white py-3"><h2 class="h5 mb-0">Bảng quy đổi điểm</h2></div>
+            <div class="card-body border-bottom">
+                <form asp-action="SaveConversion" method="post" class="row g-2 align-items-end">
+                    <div class="col-4"><label class="form-label">Chứng chỉ</label><select name="loaiChungChi" class="form-select">@foreach (var type in new[] { "IELTS", "TOEIC", "VSTEP", "TOEFL" }) { <option>@type</option> }</select></div>
+                    <div class="col-3"><label class="form-label">Điểm từ</label><input name="diemTu" type="number" step="0.01" min="0" class="form-control" required /></div>
+                    <div class="col-3"><label class="form-label">Đến</label><input name="diemDen" type="number" step="0.01" min="0" class="form-control" required /></div>
+                    <div class="col-2"><label class="form-label">Bậc</label><select name="bacNangLuc" class="form-select"><option>B1</option><option>B2</option></select></div>
+                    <div class="col-12"><button class="btn btn-sm btn-primary">Thêm mức quy đổi</button></div>
+                </form>
+            </div>
+            <div class="table-responsive"><table class="table table-sm align-middle mb-0">
+                <thead><tr><th>Loại</th><th>Điểm</th><th>Bậc</th><th></th></tr></thead>
+                <tbody>@foreach (var item in Model.Conversions) { <tr><td>@item.LoaiChungChi</td><td>@item.DiemTu – @item.DiemDen</td><td>@item.BacNangLuc</td><td><form asp-action="DeleteConversion" method="post"><input type="hidden" name="loaiChungChi" value="@item.LoaiChungChi" /><input type="hidden" name="diemTu" value="@item.DiemTu" /><button class="btn btn-sm btn-link text-danger">Xóa</button></form></td></tr> }</tbody>
+            </table></div>
+        </section>
+    </div>
+    <div class="col-lg-6">
+        <section class="card border-0 shadow-sm h-100">
+            <div class="card-header bg-white py-3"><h2 class="h5 mb-0">Chuẩn đầu ra theo ngành / khóa</h2></div>
+            <div class="card-body border-bottom">
+                <form asp-action="SaveStandard" method="post" class="row g-2 align-items-end">
+                    <div class="col-5"><label class="form-label">Ngành</label><input name="nganh" list="majorList" class="form-control" required maxlength="120" /><datalist id="majorList">@foreach (var major in Model.Majors) { <option value="@major"></option> }</datalist></div>
+                    <div class="col-3"><label class="form-label">Khóa</label><input name="khoaHoc" class="form-control" required maxlength="20" placeholder="68" /></div>
+                    <div class="col-2"><label class="form-label">Bậc</label><select name="bacYeuCau" class="form-select"><option>B1</option><option>B2</option></select></div>
+                    <div class="col-2"><button class="btn btn-sm btn-primary">Lưu</button></div>
+                </form>
+            </div>
+            <div class="table-responsive"><table class="table table-sm align-middle mb-0">
+                <thead><tr><th>Ngành</th><th>Khóa</th><th>Bậc yêu cầu</th><th></th></tr></thead>
+                <tbody>@foreach (var item in Model.Standards) { <tr><td>@item.Nganh</td><td>@item.KhoaHoc</td><td>@item.BacYeuCau</td><td><form asp-action="DeleteStandard" method="post"><input type="hidden" name="nganh" value="@item.Nganh" /><input type="hidden" name="khoaHoc" value="@item.KhoaHoc" /><button class="btn btn-sm btn-link text-danger">Xóa</button></form></td></tr> }</tbody>
+            </table></div>
+        </section>
+    </div>
+</div>

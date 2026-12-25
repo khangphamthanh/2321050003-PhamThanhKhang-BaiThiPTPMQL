@@ -1,38 +1,118 @@
-html {
-  font-size: 14px;
-}
-
-@media (min-width: 768px) {
-  html {
-    font-size: 16px;
-  }
-}
-
-.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
-}
-
-.navbar-light .navbar-brand:focus-visible, .navbar-light .navbar-nav .nav-link:focus-visible {
-  outline: 2px solid #212529;
-  outline-offset: 2px;
-  border-radius: 2px;
-  box-shadow: none;
-}
-
-html {
-  position: relative;
-  min-height: 100%;
+:root {
+  --humg-blue: #14365d;
+  --humg-accent: #1d5e9d;
+  --page-bg: #f4f7fb;
 }
 
 body {
-  margin-bottom: 60px;
+  background: var(--page-bg);
+  color: #203047;
+  min-height: 100vh;
 }
 
-.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
-  color: var(--bs-secondary-color);
-  text-align: end;
+.bg-humg {
+  background: var(--humg-blue);
 }
 
-.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
-  text-align: start;
+.navbar-brand {
+  letter-spacing: .02em;
+}
+
+.eyebrow {
+  color: var(--humg-accent);
+  font-size: .73rem;
+  font-weight: 700;
+  letter-spacing: .12em;
+  margin-bottom: .35rem;
+}
+
+.metric-card {
+  background: #fff;
+  border: 1px solid #e8edf4;
+  border-radius: .75rem;
+  box-shadow: 0 .25rem .8rem rgba(20, 54, 93, .05);
+  display: flex;
+  flex-direction: column;
+  gap: .35rem;
+  padding: 1.35rem;
+}
+
+.metric-card > span {
+  color: #627186;
+  font-size: .9rem;
+}
+
+.metric-card > strong {
+  color: var(--humg-blue);
+  font-size: 2rem;
+}
+
+.card {
+  border-radius: .75rem;
+}
+
+.table thead th {
+  background: #f8fafc;
+  color: #66758a;
+  font-size: .78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.status-pill {
+  background: #edf1f5;
+  border-radius: 2rem;
+  display: inline-block;
+  font-size: .75rem;
+  padding: .3rem .6rem;
+  white-space: nowrap;
+}
+
+.status-ChoDuyet {
+  background: #fff1d6;
+  color: #895b00;
+}
+
+.status-DaDuyet {
+  background: #dff4e8;
+  color: #17653a;
+}
+
+.status-TuChoi {
+  background: #fde4e4;
+  color: #9c2828;
+}
+
+.login-wrap {
+  align-items: center;
+  display: flex;
+  justify-content: center;
+  min-height: calc(100vh - 190px);
+}
+
+.login-card {
+  background: #fff;
+  border: 1px solid #e8edf4;
+  border-radius: 1rem;
+  box-shadow: 0 1rem 2.5rem rgba(20, 54, 93, .1);
+  max-width: 460px;
+  padding: 2rem;
+  width: 100%;
+}
+
+.demo-box {
+  background: #f5f8fc;
+  border-radius: .5rem;
+  padding: .85rem 1rem;
+}
+
+footer {
+  margin-top: auto;
+}
+
+@media (max-width: 767.98px) {
+  .login-card {
+    padding: 1.35rem;
+  }
 }
